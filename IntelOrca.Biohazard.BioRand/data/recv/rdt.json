@@ -1564,10 +1564,14 @@
       ],
       "items": [
         {
+          // Picked up through AOT 13 by a script grant. The room marks it
+          // taken on every entry, so nop that set. Item 0 is its model.
           "id": 13,
+          "itemId": 0,
           "globalId": 196,
           "type": 15,
           "amount": 6,
+          "nop": [ "0x707D8" ],
           "offsets": [ "0x70A84" ]
         },
         {
@@ -1603,10 +1607,13 @@
       ],
       "items": [
         {
+          // The nop always hides the mirror model of 3060 item 13 (flag 196),
+          // which would show the vanilla grenade rounds now that it spawns.
           "id": 2,
           "globalId": 198,
           "type": 12,
-          "amount": 15
+          "amount": 15,
+          "nop": [ "0x8326C" ]
         },
         {
           "id": 6,
@@ -3538,10 +3545,12 @@
           "requires": [ 69, 70, 71 ]
         },
         {
+          // Marked taken on entry if 4040 item 10 (flag 205) was taken.
           "id": 12,
           "globalId": 303,
           "type": 31,
           "amount": 3,
+          "nop": [ "0x3BFAC" ],
           "priority": "low"
         },
         {
@@ -3553,10 +3562,13 @@
           "priority": "low"
         },
         {
+          // Marked taken on entry, and its pickup disabled, if 4040 item 1
+          // (flag 204) was taken.
           "id": 1,
           "globalId": 300,
           "type": 20,
           "amount": 1,
+          "nop": [ "0x3BFBC", "0x3C282" ],
           "offsets": [ "0x3C8DC" ],
           "priority": "low"
         },
@@ -4236,10 +4248,13 @@
       ],
       "items": [
         {
+          // Items 11, 7 and 8 are marked taken on entry if 4070 items 7, 5
+          // and 3 (flags 212, 213, 214) were taken.
           "id": 11,
           "globalId": 339,
           "type": 18,
           "amount": 30,
+          "nop": [ "0x182F2E" ],
           "priority": "low"
         },
         {
@@ -4247,6 +4262,7 @@
           "globalId": 340,
           "type": 12,
           "amount": 15,
+          "nop": [ "0x182F3E" ],
           "offsets": [ "0x1831CA" ],
           "priority": "low"
         },
@@ -4254,7 +4270,8 @@
           "id": 8,
           "globalId": 341,
           "type": 21,
-          "amount": 1
+          "amount": 1,
+          "nop": [ "0x182F4E" ]
         },
         {
           "id": 10,
