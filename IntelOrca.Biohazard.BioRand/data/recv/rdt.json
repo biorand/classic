@@ -1158,7 +1158,9 @@
           "amount": 1
         },
         {
+          // Given by script. Item 2 is its model.
           "id": 5,
+          "itemId": 2,
           "globalId": 13,
           "type": 61,
           "amount": 1,
@@ -1166,19 +1168,24 @@
           "offsets": [ 542440 ]
         },
         {
+          // The script points AOTs 2, 8 and 4 at items 3, 4 and 5. The AOTs
+          // in the file point at items 4, 5 and 1.
           "id": 2,
+          "itemId": 3,
           "globalId": 176,
           "type": 12,
           "amount": 15
         },
         {
           "id": 8,
+          "itemId": 4,
           "globalId": 179,
           "type": 130,
           "amount": 1
         },
         {
           "id": 4,
+          "itemId": 5,
           "globalId": 178,
           "type": 21,
           "amount": 1
@@ -1838,21 +1845,28 @@
       ],
       "items": [
         {
+          // Locker, given by script. Item 0 is the model shown inside it.
           "id": 5,
+          "itemId": 0,
           "globalId": 206,
           "type": 18,
           "amount": 30,
           "offsets": [ 1695576 ]
         },
         {
+          // Locker, given by script. Item 1 is the model shown inside it.
           "id": 6,
+          "itemId": 1,
           "globalId": 208,
           "type": 18,
           "amount": 30,
           "offsets": [ 1695756 ]
         },
         {
+          // The script points AOT 1 at item 2. The AOT in the file points
+          // at item 0, the model in locker 5.
           "id": 1,
+          "itemId": 2,
           "globalId": 207,
           "type": 18,
           "amount": 30
@@ -3277,17 +3291,30 @@
       ],
       "items": [
         {
+          // Once the power is on (FG_EVENT 297), the room starts a fire that
+          // Claire cannot put out, cutting off every item spot here. It is
+          // started on entry and by floor trigger 5, so nop both blocks.
+          // Item 0 is the model shown in the case.
           "id": 2,
+          "itemId": 0,
           "globalId": 285,
           "type": 2,
           "amount": 100,
+          "nop": [ "0x1BE280-0x1BE2AE", "0x1BE340-0x1BE34E" ],
           "offsets": [ "0x1BF210" ]
         },
         {
+          // Only available while the power is off and the 7050 crane
+          // (FG_EVENT 286) is unused. Nop the power checks on the pickup,
+          // the model and the AOT, and the crane check on the AOT, which
+          // otherwise swaps it for a vanilla pickup that sets A080's flag 288.
+          // Item 5 is its model.
           "id": 13,
+          "itemId": 5,
           "globalId": 31,
           "type": 90,
           "amount": 1,
+          "nop": [ "0x1BDFBE", "0x1BE726", "0x1BEAA0", "0x1BEAB2" ],
           "offsets": [ "0x1BF3BE" ]
         },
         {
